@@ -21,7 +21,6 @@ def find_username_profiles(username: str) -> List[SherlockProfile]:
         raise InvalidUsageError("Invalid username format. Only alphanumeric characters, underscores, hyphens, and periods are allowed.")
 
     try:
-        # Run sherlock with default text output and parse it with regex
         result = subprocess.run(
             ["sherlock", username],
             capture_output=True,
@@ -31,7 +30,6 @@ def find_username_profiles(username: str) -> List[SherlockProfile]:
         )
 
         profiles = []
-        # Regex to capture Site Name and URL from lines like "[*] GitHub: https://github.com/user"
         profile_regex = re.compile(r"\[\*\]\s(.+):\s(http.+)")
 
         for line in result.stdout.splitlines():
@@ -43,7 +41,7 @@ def find_username_profiles(username: str) -> List[SherlockProfile]:
                     SherlockProfile(
                         site_name=site_name,
                         profile_url=profile_url,
-                        status="CLAIMED" # Assume CLAIMED if found by regex
+                        status="CLAIMED"
                     )
                 )
         return profiles

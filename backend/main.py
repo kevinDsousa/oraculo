@@ -8,10 +8,8 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# Setup global exception handlers
 setup_exception_handlers(app)
 
-# Include routers from different versions/modules
 app.include_router(tools_v1.router, prefix="/api/v1/tools", tags=["Tools v1"])
 
 @app.get("/", tags=["General"])
